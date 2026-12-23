@@ -1,0 +1,26 @@
+# Enable optional modules when their libraries are installed.
+# Values passed with -D on the command line take precedence.
+function(sdrpp_autodetect option)
+    if (DEFINED CACHE{${option}})
+        return()
+    endif ()
+    foreach (lib IN LISTS ARGN)
+        find_library(LIB_${lib} NAMES ${lib})
+        if (NOT LIB_${lib})
+            message(STATUS "Autodetect: ${option} skipped, ${lib} not found")
+            return()
+        endif ()
+    endforeach ()
+    message(STATUS "Autodetect: ${option}=ON")
+    set(${option} ON CACHE BOOL "Autodetected")
+endfunction()
+
+sdrpp_autodetect(OPT_BUILD_BLADERF_SOURCE      bladeRF)
+sdrpp_autodetect(OPT_BUILD_HACKRF_SOURCE       hackrf)
+sdrpp_autodetect(OPT_BUILD_LIMESDR_SOURCE      LimeSuite)
+sdrpp_autodetect(OPT_BUILD_PERSEUS_SOURCE      perseus-sdr)
+sdrpp_autodetect(OPT_BUILD_SDRPLAY_SOURCE      sdrplay_api)
+sdrpp_autodetect(OPT_BUILD_SOAPY_SOURCE        soapysdr)
+sdrpp_autodetect(OPT_BUILD_USRP_SOURCE         uhd)
+sdrpp_autodetect(OPT_BUILD_NEW_PORTAUDIO_SINK  portaudio)
+

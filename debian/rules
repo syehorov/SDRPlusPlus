@@ -7,8 +7,5 @@ export DEB_HOST_ARCH
 
 override_dh_auto_configure:
 	dh_auto_configure -- \
-		-DBUILD_TESTING=OFF \
-		-DOPT_BUILD_BLADERF_SOURCE=ON \
-		-DOPT_BUILD_SDRPLAY_SOURCE=ON \
-		-DOPT_BUILD_SOAPY_SOURCE=ON \
-		-DOPT_BUILD_NEW_PORTAUDIO_SINK=ON \
+		-DCMAKE_PROJECT_INCLUDE=$(CURDIR)/debian/autodetect.cmake \
+		-DBUILD_TESTING=OFF
