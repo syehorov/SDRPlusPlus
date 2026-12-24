@@ -20,7 +20,7 @@ sdrpp_autodetect(OPT_BUILD_HACKRF_SOURCE       hackrf)
 sdrpp_autodetect(OPT_BUILD_LIMESDR_SOURCE      LimeSuite)
 sdrpp_autodetect(OPT_BUILD_PERSEUS_SOURCE      perseus-sdr)
 sdrpp_autodetect(OPT_BUILD_SDRPLAY_SOURCE      sdrplay_api)
-sdrpp_autodetect(OPT_BUILD_SOAPY_SOURCE        soapysdr)
+sdrpp_autodetect(OPT_BUILD_SOAPY_SOURCE        SoapySDR)
 sdrpp_autodetect(OPT_BUILD_USRP_SOURCE         uhd)
 sdrpp_autodetect(OPT_BUILD_NEW_PORTAUDIO_SINK  portaudio)
 
